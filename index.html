@@ -1342,17 +1342,21 @@
 
             return `
                 <div class="mt-4 p-5 rounded-xl border border-purple-200 bg-purple-50/60 space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-200 pb-3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-3 border-b border-purple-200 pb-4">
                         <div>
                             <h4 class="font-bold text-purple-950 text-sm">🟢 Kawalan Khidmat Nasihat</h4>
-                            <p class="text-xs text-gray-600">Tukar status kepada ONLINE apabila bersedia menerima chat & video.</p>
+                            <p class="text-xs text-gray-600 mt-0.5">Tukar status kepada ONLINE hanya apabila bersedia menerima chat & video.</p>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="bukaModalRekodNasihat()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer shadow-sm">
+                        <div class="flex flex-col items-start sm:items-end gap-2 flex-shrink-0">
+                            <!-- Baris Atas: Set ONLINE & Set OFFLINE -->
+                            <div class="flex gap-2">
+                                <button onclick="setStatusOnlineRSK('${idRSK}', 'ONLINE')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${isOnline ? 'bg-green-600 text-white shadow' : 'bg-white text-gray-600 border'}">Set ONLINE</button>
+                                <button onclick="setStatusOnlineRSK('${idRSK}', 'OFFLINE')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${!isOnline ? 'bg-gray-700 text-white shadow' : 'bg-white text-gray-600 border'}">Set OFFLINE</button>
+                            </div>
+                            <!-- Baris Bawah: Perekodan Khidmat Nasihat -->
+                            <button onclick="bukaModalRekodNasihat()" class="w-full sm:w-auto bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer shadow-sm transition">
                                 📝 Perekodan Khidmat Nasihat
                             </button>
-                            <button onclick="setStatusOnlineRSK('${idRSK}', 'ONLINE')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${isOnline ? 'bg-green-600 text-white shadow' : 'bg-white text-gray-600 border'}">Set ONLINE</button>
-                            <button onclick="setStatusOnlineRSK('${idRSK}', 'OFFLINE')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${!isOnline ? 'bg-gray-700 text-white shadow' : 'bg-white text-gray-600 border'}">Set OFFLINE</button>
                         </div>
                     </div>
                     <div>
