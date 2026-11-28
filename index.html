@@ -2,10 +2,12 @@
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Korporat Sulh Komuniti</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Tailwind CSS v3 (Serasi dengan pelayar telefon & desktop lama) -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Firebase App & Realtime Database SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -33,39 +35,39 @@
         }
         
         .animate-marquee {
-            animation: marquee 12s linear infinite;
+            animation: marquee 15s linear infinite;
         }
     </style>
 </head>
 <body class="relative bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col justify-between">
 
     <!-- ERROR ALERT -->
-    <div id="error-alert" class="bg-red-600 text-white p-3 text-center font-bold hidden z-50 relative">
-        Ralat: Gagal menyambung ke pangkalan data Google Sheets. Sila semak semula URL API anda.
+    <div id="error-alert" class="bg-red-600 text-white p-3 text-center font-bold hidden z-50 relative text-sm">
+        Ralat: Gagal menyambung ke pangkalan data Google Sheets. Sila semak semula sambungan internet atau URL API anda.
     </div>
 
     <!-- 1. SCROLLER BERGERAK -->
-    <div class="relative w-full bg-purple-200 text-purple-950 overflow-hidden h-12 font-semibold shadow-sm flex items-center">
-        <div id="scroller-text" class="absolute left-0 whitespace-nowrap inline-block animate-marquee text-lg tracking-wide">
+    <div class="relative w-full bg-purple-200 text-purple-950 overflow-hidden h-11 font-semibold shadow-sm flex items-center">
+        <div id="scroller-text" class="absolute left-0 whitespace-nowrap inline-block animate-marquee text-sm md:text-base tracking-wide">
             Selamat datang ke Portal Rakan Sulh Komuniti (RSK)...
         </div>
     </div>
 
-    <!-- 2. NAVIGATION BAR UTAMA -->
+    <!-- 2. NAVIGATION BAR UTAMA (RESPONSIF TELEFON & DESKTOP) -->
     <nav class="bg-white shadow-md sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
+            <div class="flex flex-wrap justify-between py-3 md:h-20 items-center gap-2">
                 <div class="flex-shrink-0 flex items-center">
-                    <span class="text-xl md:text-2xl font-bold text-purple-900 tracking-wider cursor-pointer" onclick="tukarTab('home')">PORTAL RAKAN SULH KOMUNITI</span>
+                    <span class="text-lg sm:text-xl md:text-2xl font-bold text-purple-900 tracking-wider cursor-pointer" onclick="tukarTab('home')">PORTAL RAKAN SULH KOMUNITI</span>
                 </div>
-                <div class="flex space-x-3 md:space-x-6 font-semibold text-gray-600 items-center text-xs md:text-base">
-                    <button onclick="tukarTab('home')" class="hover:text-purple-700 pb-1 border-b-2 border-transparent hover:border-purple-700 transition cursor-pointer">Home</button>
-                    <button onclick="tukarTab('info')" class="hover:text-purple-700 pb-1 border-b-2 border-transparent hover:border-purple-700 transition cursor-pointer">Info Sulh</button>
-                    <button onclick="tukarTab('rakan')" class="hover:text-purple-700 pb-1 border-b-2 border-transparent hover:border-purple-700 transition cursor-pointer">Rakan Sulh Komuniti</button>
-                    <button onclick="tukarTab('nasihat')" class="hover:text-purple-700 pb-1 border-b-2 border-transparent hover:border-purple-700 transition cursor-pointer flex items-center gap-1.5">
+                <div class="flex flex-wrap gap-2 sm:gap-4 md:gap-6 font-semibold text-gray-600 items-center text-xs sm:text-sm md:text-base">
+                    <button onclick="tukarTab('home')" class="hover:text-purple-700 py-1 px-2 rounded hover:bg-purple-50 transition cursor-pointer">Home</button>
+                    <button onclick="tukarTab('info')" class="hover:text-purple-700 py-1 px-2 rounded hover:bg-purple-50 transition cursor-pointer">Info Sulh</button>
+                    <button onclick="tukarTab('rakan')" class="hover:text-purple-700 py-1 px-2 rounded hover:bg-purple-50 transition cursor-pointer">Rakan Sulh Komuniti</button>
+                    <button onclick="tukarTab('nasihat')" class="hover:text-purple-700 py-1 px-2 rounded bg-green-50 text-green-800 border border-green-200 transition cursor-pointer flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Khidmat Nasihat
                     </button>
-                    <button onclick="tukarTab('admin')" class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition cursor-pointer">Admin</button>
+                    <button onclick="tukarTab('admin')" class="text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-200 transition cursor-pointer font-bold">Admin</button>
                 </div>
             </div>
         </div>
@@ -74,29 +76,29 @@
     <!-- 3. HERO BANNER -->
     <div id="hero-section" class="relative w-full bg-gray-100 overflow-hidden">
         <img id="heading-image" src="" alt="Corporate Banner" class="w-full h-auto block transition-all duration-500">
-        <div class="absolute inset-0 flex items-end pb-6 pointer-events-none">
+        <div class="absolute inset-0 flex items-end pb-4 sm:pb-6 pointer-events-none">
             <div class="max-w-7xl mx-auto px-4 w-full">
-                <h1 id="welcome-title" class="text-2xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-lg"></h1>
+                <h1 id="welcome-title" class="text-xl sm:text-2xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow-lg"></h1>
             </div>
         </div>
     </div>
 
     <!-- 4. KANDUNGAN UTAMA -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full">
         
         <!-- TAB 1: HOME -->
         <div id="tab-home" class="tab-content block">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 max-w-4xl">
-                <h2 class="text-2xl font-bold text-purple-900 mb-4">Selamat Datang</h2>
-                <div id="welcome-desc" class="text-gray-600 leading-relaxed text-lg">Memuatkan kandungan maklumat utama...</div>
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 max-w-4xl">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-900 mb-4">Selamat Datang</h2>
+                <div id="welcome-desc" class="text-gray-600 leading-relaxed text-base sm:text-lg">Memuatkan kandungan maklumat utama...</div>
             </div>
         </div>
 
         <!-- TAB 2: INFO SULH -->
         <div id="tab-info" class="tab-content hidden">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="md:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-fit space-y-2" id="sidebar-info"></div>
-                <div class="md:col-span-3 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 min-h-[400px]">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="md:col-span-1 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 h-fit space-y-2" id="sidebar-info"></div>
+                <div class="md:col-span-3 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 min-h-[400px]">
                     <div id="kandungan-info" class="prose max-w-none text-gray-700 leading-relaxed">Pilih sub-tajuk di sebelah kiri.</div>
                 </div>
             </div>
@@ -104,10 +106,10 @@
 
         <!-- TAB 3: RAKAN SULH KOMUNITI -->
         <div id="tab-rakan" class="tab-content hidden">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="md:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-fit space-y-2" id="sidebar-rakan"></div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="md:col-span-1 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 h-fit space-y-2" id="sidebar-rakan"></div>
                 
-                <div class="md:col-span-3 bg-white p-8 rounded-2xl shadow-sm border border-gray-100 min-h-[400px]">
+                <div class="md:col-span-3 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 min-h-[400px]">
                     
                     <!-- A. KANDUNGAN STANDARD -->
                     <div id="kandungan-rakan-standard" class="prose max-w-none text-gray-700 leading-relaxed">
@@ -117,21 +119,21 @@
                     <!-- B. FORM PENDAFTARAN RSK -->
                     <div id="kandungan-rakan-mohon" class="hidden">
                         <div class="border-b pb-4 mb-6">
-                            <h2 class="text-2xl font-bold text-purple-950">📋 BORANG SARINGAN AWAL RAKAN SULH KOMUNITI (RSK)</h2>
+                            <h2 class="text-xl sm:text-2xl font-bold text-purple-950">📋 BORANG SARINGAN AWAL RAKAN SULH KOMUNITI (RSK)</h2>
                             <p class="text-sm text-gray-500 mt-1">Jabatan Kehakiman Syariah Malaysia (JKSM)</p>
                         </div>
 
                         <form onsubmit="hantarBorangRSK(event)" class="space-y-6">
-                            <div class="bg-purple-50/50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN A: MAKLUMAT PERIBADI & PROFIL</div>
+                            <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN A: MAKLUMAT PERIBADI & PROFIL</div>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">1. Nama Penuh *</label>
-                                    <input type="text" id="rsk-nama" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <input type="text" id="rsk-nama" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">2. Umur *</label>
-                                    <select id="rsk-umur" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <select id="rsk-umur" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <option value="">Sila Pilih</option>
                                         <option value="21 - 30 tahun">21 - 30 tahun</option>
                                         <option value="31 - 45 tahun">31 - 45 tahun</option>
@@ -144,27 +146,27 @@
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">3. Pekerjaan / Bidang Tugas *</label>
-                                    <input type="text" id="rsk-pekerjaan" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <input type="text" id="rsk-pekerjaan" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">4. No. Telefon (WhatsApp) *</label>
-                                    <input type="text" id="rsk-notel" required placeholder="Contoh: 0123456789" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <input type="text" id="rsk-notel" required placeholder="Contoh: 0123456789" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">5. Alamat Emel *</label>
-                                    <input type="email" id="rsk-emel" required placeholder="contoh@gmail.com" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <input type="email" id="rsk-emel" required placeholder="contoh@gmail.com" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">6. Kawasan Kediaman Utama *</label>
-                                    <input type="text" id="rsk-kawasan" required placeholder="Negeri, Daerah & Taman" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <input type="text" id="rsk-kawasan" required placeholder="Negeri, Daerah & Taman" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">7. Cipta Kata Laluan Akaun *</label>
                                     <div class="relative">
-                                        <input type="password" id="rsk-pass" required placeholder="Cipta kata laluan anda" class="w-full p-2.5 pr-20 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                        <input type="password" id="rsk-pass" required placeholder="Cipta kata laluan anda" class="w-full p-2.5 pr-20 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <button type="button" onclick="toggleLihatPass('rsk-pass', this)" class="absolute right-3 top-2.5 text-gray-500 hover:text-purple-700 text-xs font-semibold cursor-pointer">
                                             👁️ Papar
                                         </button>
@@ -181,7 +183,7 @@
 
                             <div>
                                 <label class="block text-sm font-semibold mb-1">8. Peranan dalam Komuniti Semasa *</label>
-                                <select id="rsk-peranan" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                <select id="rsk-peranan" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                     <option value="">Sila Pilih</option>
                                     <option value="AJK KRT / Persatuan Penduduk">AJK KRT / Persatuan Penduduk</option>
                                     <option value="AJK Masjid / Surau">AJK Masjid / Surau</option>
@@ -191,11 +193,11 @@
                                 </select>
                             </div>
 
-                            <div class="bg-purple-50/50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN B: PENGLIBATAN & KEMAHIRAN AWAL</div>
+                            <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN B: PENGLIBATAN & KEMAHIRAN AWAL</div>
 
                             <div>
                                 <label class="block text-sm font-semibold mb-1">9. Penglibatan aktiviti sukarelawan sebelum ini? *</label>
-                                <select id="rsk-penglibatan" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                <select id="rsk-penglibatan" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                     <option value="">Sila Pilih</option>
                                     <option value="Ya, aktif sehingga kini">Ya, aktif sehingga kini</option>
                                     <option value="Pernah, tetapi tidak aktif lagi">Pernah, tetapi tidak aktif lagi</option>
@@ -206,7 +208,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">10. Pernah ikuti latihan Sulh/Mediasi? *</label>
-                                    <select id="rsk-latihan" required onchange="toggleNamaKursus(this.value)" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <select id="rsk-latihan" required onchange="toggleNamaKursus(this.value)" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <option value="">Sila Pilih</option>
                                         <option value="Pernah">Pernah</option>
                                         <option value="Tidak Pernah">Tidak Pernah</option>
@@ -214,7 +216,7 @@
                                 </div>
                                 <div id="kotak-nama-kursus" class="hidden">
                                     <label class="block text-sm font-semibold mb-1">Nyatakan nama kursus</label>
-                                    <input type="text" id="rsk-nama-kursus" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <input type="text" id="rsk-nama-kursus" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                 </div>
                             </div>
 
@@ -224,7 +226,7 @@
                                 <div class="text-center font-bold text-purple-900 text-lg" id="val-keyakinan">5</div>
                             </div>
 
-                            <div class="bg-purple-50/50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN C: MINAT & KECENDERUNGAN</div>
+                            <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN C: MINAT & KECENDERUNGAN</div>
 
                             <div>
                                 <label class="block text-sm font-semibold mb-2">12. Mengapa anda BERMINAT menyertai RSK? *</label>
@@ -239,7 +241,7 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">13. Kualiti PALING UTAMA bagi seorang RSK? *</label>
-                                    <select id="rsk-kualiti" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <select id="rsk-kualiti" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <option value="">Sila Pilih</option>
                                         <option value="Pandai bercakap dan bagi nasihat">Pandai bercakap dan bagi nasihat</option>
                                         <option value="Neutral dan pendengar yang baik">Neutral dan pendengar yang baik</option>
@@ -249,7 +251,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">14. Pendekatan perbalahan jiran? *</label>
-                                    <select id="rsk-situasi" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <select id="rsk-situasi" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <option value="">Sila Pilih</option>
                                         <option value="Tegur kedua-duanya & minta beredar">Tegur kedua-duanya & minta beredar</option>
                                         <option value="Mendengar luahan kedua-dua secara tenang & cari jalan tengah">Mendengar luahan kedua-dua secara tenang & cari jalan tengah</option>
@@ -259,12 +261,12 @@
                                 </div>
                             </div>
 
-                            <div class="bg-purple-50/50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN D: KOMITMEN MASA & KESEDIAAN</div>
+                            <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 font-bold text-purple-900">BAHAGIAN D: KOMITMEN MASA & KESEDIAAN</div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">15. Kesediaan latihan khas? *</label>
-                                    <select id="rsk-hadir" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <select id="rsk-hadir" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <option value="">Sila Pilih</option>
                                         <option value="Ya, bersedia sepenuhnya">Ya, bersedia sepenuhnya</option>
                                         <option value="Boleh hadir, bergantung tarikh">Boleh hadir, bergantung tarikh</option>
@@ -273,7 +275,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-semibold mb-1">16. Anggaran masa sukarela sebulan? *</label>
-                                    <select id="rsk-masa" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
+                                    <select id="rsk-masa" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white">
                                         <option value="">Sila Pilih</option>
                                         <option value="1 - 3 jam sebulan">1 - 3 jam sebulan</option>
                                         <option value="4 - 8 jam sebulan">4 - 8 jam sebulan</option>
@@ -284,7 +286,7 @@
 
                             <div>
                                 <label class="block text-sm font-semibold mb-1">17. Ringkasan mengapa wajar dipilih *</label>
-                                <textarea id="rsk-ringkasan" required rows="3" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 bg-white"></textarea>
+                                <textarea id="rsk-ringkasan" required rows="3" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 bg-white"></textarea>
                             </div>
 
                             <button type="submit" id="btn-submit" class="w-full bg-purple-700 text-white font-bold py-3 rounded-xl hover:bg-purple-800 transition cursor-pointer shadow-md">
@@ -296,21 +298,21 @@
                     <!-- C. SEMAKAN STATUS & LOG MASUK PEMOHON -->
                     <div id="kandungan-rakan-semak" class="hidden">
                         <div class="border-b pb-4 mb-6">
-                            <h2 class="text-2xl font-bold text-purple-950">Semakan Status & Kemaskini Profil Pemohon</h2>
+                            <h2 class="text-xl sm:text-2xl font-bold text-purple-950">Semakan Status & Kemaskini Profil Pemohon</h2>
                             <p class="text-sm text-gray-500 mt-1">Sila log masuk menggunakan ID Permohonan dan Kata Laluan anda.</p>
                         </div>
 
-                        <div id="box-login-pemohon" class="bg-purple-50/50 p-6 rounded-2xl border border-purple-100 mb-6 max-w-xl">
+                        <div id="box-login-pemohon" class="bg-purple-50 p-6 rounded-2xl border border-purple-100 mb-6 max-w-xl">
                             <form onsubmit="prosesLoginPemohon(event)" class="space-y-4">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-xs font-bold text-gray-700 mb-1">ID Permohonan:</label>
-                                        <input type="text" id="semak-id" required placeholder="Contoh: RSK-123456" class="w-full p-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:ring-2 focus:ring-purple-600">
+                                        <input type="text" id="semak-id" required placeholder="Contoh: RSK-123456" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-gray-700 mb-1">Kata Laluan:</label>
                                         <div class="relative">
-                                            <input type="password" id="semak-pass" required placeholder="Masukkan kata laluan" class="w-full p-2.5 pr-20 rounded-xl border border-gray-200 text-sm bg-white focus:ring-2 focus:ring-purple-600">
+                                            <input type="password" id="semak-pass" required placeholder="Masukkan kata laluan" class="w-full p-2.5 pr-20 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600">
                                             <button type="button" onclick="toggleLihatPass('semak-pass', this)" class="absolute right-3 top-2.5 text-gray-500 hover:text-purple-700 text-xs font-semibold cursor-pointer">
                                                 👁️ Papar
                                             </button>
@@ -335,12 +337,12 @@
                     <!-- D. SUBMODUL CARIAN AWAM DIREKTORI RSK -->
                     <div id="kandungan-rakan-carian" class="hidden">
                         <div class="border-b pb-4 mb-6">
-                            <h2 class="text-2xl font-bold text-purple-950">🔍 Direktori Awam Rakan Sulh Komuniti</h2>
+                            <h2 class="text-xl sm:text-2xl font-bold text-purple-950">🔍 Direktori Awam Rakan Sulh Komuniti</h2>
                             <p class="text-sm text-gray-500 mt-1">Cari pegawai atau ahli Rakan Sulh Komuniti mengikut nama atau kawasan kediaman anda.</p>
                         </div>
 
                         <div class="flex gap-2 mb-6">
-                            <input type="text" id="input-carian-awam" oninput="laksanaCarianAwam()" placeholder="Cari nama atau kawasan (cth: Batu Pahat, Johor)..." class="flex-1 p-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:ring-2 focus:ring-purple-600 shadow-sm">
+                            <input type="text" id="input-carian-awam" oninput="laksanaCarianAwam()" placeholder="Cari nama atau kawasan (cth: Batu Pahat, Johor)..." class="flex-1 p-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600 shadow-sm">
                             <button onclick="laksanaCarianAwam()" class="bg-purple-700 text-white px-5 py-2.5 rounded-xl hover:bg-purple-800 font-bold text-sm transition cursor-pointer">Cari</button>
                         </div>
 
@@ -353,14 +355,14 @@
         
         <!-- TAB 5: KHIDMAT NASIHAT DALAM TALIAN -->
         <div id="tab-nasihat" class="tab-content hidden">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 mb-6 gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-purple-950">💬 Khidmat Nasihat Sulh Dalam Talian (Percuma)</h2>
+                        <h2 class="text-xl sm:text-2xl font-bold text-purple-950">💬 Khidmat Nasihat Sulh Dalam Talian (Percuma)</h2>
                         <p class="text-sm text-gray-500 mt-1">Pilih Rakan Sulh Komuniti yang sedang <strong>Online</strong> untuk memulakan sesi perbualan sulit (chat & sidang video) tanpa mendedahkan nombor telefon.</p>
                     </div>
                     <button onclick="muatSenaraiRSKOnline()" class="text-xs bg-purple-100 text-purple-800 px-4 py-2 rounded-xl font-bold hover:bg-purple-200 transition cursor-pointer">
-                        🔄 Refresh
+                        🔄 Segar Semula Senarai
                     </button>
                 </div>
         
@@ -375,39 +377,127 @@
                 <form onsubmit="prosesLoginAdmin(event)" class="space-y-4">
                     <div>
                         <label class="block text-sm font-semibold mb-1">ID Pengguna</label>
-                        <input type="text" id="admin-user" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm">
+                        <input type="text" id="admin-user" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold mb-1">Kata Laluan</label>
-                        <input type="password" id="admin-pass" required class="w-full p-2.5 rounded-xl border border-gray-200 text-sm">
+                        <input type="password" id="admin-pass" required class="w-full p-2.5 rounded-xl border border-gray-300 text-sm">
                     </div>
                     <button type="submit" class="w-full bg-purple-700 text-white font-bold py-2.5 rounded-xl hover:bg-purple-800 transition cursor-pointer">Masuk</button>
                 </form>
             </div>
 
-            <div id="admin-dashboard" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <div id="admin-dashboard" class="hidden space-y-6">
+                <!-- Header Admin & Sub-Tab Navigasi -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-purple-950">Dashboard Pengurusan Admin RSK</h2>
+                        <h2 class="text-xl sm:text-2xl font-bold text-purple-950">Dashboard Pengurusan Admin RSK</h2>
                         <p class="text-sm text-gray-500">Selamat datang, <span id="nama-admin-aktif" class="font-bold text-purple-700"></span></p>
                     </div>
-                    <button onclick="logoutAdmin()" class="text-xs bg-red-100 text-red-600 px-3 py-2 rounded-xl font-bold hover:bg-red-200 transition cursor-pointer">Log Keluar</button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-subadmin-permohonan" onclick="tukarSubAdmin('permohonan')" class="text-xs bg-purple-700 text-white px-4 py-2 rounded-xl font-bold cursor-pointer shadow-sm">
+                            📋 Senarai Permohonan
+                        </button>
+                        <button id="btn-subadmin-analitik" onclick="tukarSubAdmin('analitik')" class="text-xs bg-purple-50 text-purple-800 border border-purple-200 px-4 py-2 rounded-xl font-bold hover:bg-purple-100 cursor-pointer">
+                            📊 Analitik Khidmat Nasihat
+                        </button>
+                        <button onclick="logoutAdmin()" class="text-xs bg-red-100 text-red-600 px-3 py-2 rounded-xl font-bold hover:bg-red-200 transition cursor-pointer">
+                            Log Keluar
+                        </button>
+                    </div>
                 </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left border-collapse">
-                        <thead class="bg-purple-50 text-purple-900 border-b">
-                            <tr>
-                                <th class="p-3">ID / Tarikh</th>
-                                <th class="p-3">Nama Peserta</th>
-                                <th class="p-3">No. Tel & Emel</th>
-                                <th class="p-3">Kawasan</th>
-                                <th class="p-3">Status</th>
-                                <th class="p-3 text-center">Tindakan Admin</th>
-                            </tr>
-                        </thead>
-                        <tbody id="jadual-admin-body" class="divide-y"></tbody>
-                    </table>
+                <!-- BAHAGIAN A ADMIN: SENARAI PERMOHONAN & KAD STATISTIK -->
+                <div id="panel-admin-permohonan" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-6">
+                    <!-- Kad Statistik Permohonan -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4" id="kad-statistik-permohonan"></div>
+
+                    <!-- Kotak Carian Admin -->
+                    <div class="flex flex-col sm:flex-row gap-3 items-center justify-between bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+                        <div class="relative w-full sm:flex-1">
+                            <input type="text" id="input-carian-admin" oninput="binaJadualAdmin()" placeholder="Cari ID, Nama Peserta, No. Telefon, Kawasan atau Status..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600 outline-none">
+                            <span class="absolute left-3 top-2.5 text-gray-400 text-sm">🔍</span>
+                        </div>
+                        <select id="filter-status-admin" onchange="binaJadualAdmin()" class="w-full sm:w-48 p-2 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600 outline-none">
+                            <option value="SEMUA">Semua Status</option>
+                            <option value="BARU">Status: BARU</option>
+                            <option value="LULUS">Status: LULUS</option>
+                            <option value="KIV">Status: KIV</option>
+                            <option value="TOLAK">Status: TOLAK</option>
+                        </select>
+                    </div>
+
+                    <!-- Jadual Permohonan -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="bg-purple-50 text-purple-900 border-b">
+                                <tr>
+                                    <th class="p-3">ID / Tarikh</th>
+                                    <th class="p-3">Nama Peserta</th>
+                                    <th class="p-3">No. Tel & Emel</th>
+                                    <th class="p-3">Kawasan</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3 text-center">Tindakan Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jadual-admin-body" class="divide-y"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- BAHAGIAN B ADMIN: ANALITIK & REKOD KHIDMAT NASIHAT -->
+                <div id="panel-admin-analitik" class="hidden space-y-6">
+                    <!-- Kad Ringkasan Atas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="kad-ringkasan-nasihat"></div>
+
+                    <!-- Graf & Carta Visual (3 Kolum) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- 1. Graf RSK Paling Aktif (Untuk Saguhati/Token) -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-purple-950 text-base mb-1">🏆 RSK Paling Aktif</h3>
+                            <p class="text-xs text-gray-500 mb-4">Kekerapan khidmat nasihat (rujukan saguhati/token).</p>
+                            <div id="graf-rsk-aktif" class="space-y-3"></div>
+                        </div>
+
+                        <!-- 2. Graf Tajuk Isu Terbanyak -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-purple-950 text-base mb-1">📌 Isu Paling Kerap</h3>
+                            <p class="text-xs text-gray-500 mb-4">Pecahan isu yang dirujuk oleh komuniti.</p>
+                            <div id="graf-isu-kerap" class="space-y-3"></div>
+                        </div>
+
+                        <!-- 3. Graf Kawasan / Daerah Tertinggi -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-purple-950 text-base mb-1">📍 Kawasan / Daerah Tertinggi</h3>
+                            <p class="text-xs text-gray-500 mb-4">Taburan lokaliti sesi khidmat nasihat.</p>
+                            <div id="graf-kawasan-tinggi" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Jadual Log Terperinci Rekod Khidmat Nasihat -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                            <div>
+                                <h3 class="font-bold text-purple-950 text-base">🗂️ Log Terperinci Perekodan Khidmat Nasihat</h3>
+                                <p class="text-xs text-gray-500">Senarai penuh sesi yang direkodkan oleh RSK.</p>
+                            </div>
+                            <input type="text" id="carian-rekod-nasihat" oninput="binaAnalitikNasihat()" placeholder="Cari nama RSK, kawasan atau isu..." class="w-full sm:w-64 p-2 rounded-xl border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-purple-600 outline-none">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead class="bg-purple-50 text-purple-900 border-b">
+                                    <tr>
+                                        <th class="p-3">ID / Tarikh</th>
+                                        <th class="p-3">RSK Bertugas</th>
+                                        <th class="p-3">Kawasan / Daerah</th>
+                                        <th class="p-3">Tajuk Isu</th>
+                                        <th class="p-3">Nasihat Diberikan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jadual-rekod-nasihat-body" class="divide-y"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -437,21 +527,63 @@
         </div>
     </div>
 
-    <!-- POP-UP MODAL KERTAS KERJA ADMIN -->
+    <!-- POP-UP MODAL MAKLUMAT PERMOHONAN RSK (LENGKAP SEMUA 17 SOALAN) -->
     <div id="modalPenilaianAdmin" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
             <div class="bg-purple-900 text-white px-6 py-4 flex justify-between items-center">
                 <div>
-                    <h3 class="text-lg font-bold">Kertas Kerja Penilaian Permohonan RSK</h3>
+                    <h3 class="text-lg font-bold">Maklumat Permohonan RSK</h3>
                     <p class="text-xs text-purple-200" id="modalNoID">ID Permohonan: -</p>
                 </div>
                 <button onclick="tutupModalPenilaian()" class="text-white hover:text-gray-300 font-bold text-2xl leading-none cursor-pointer">&times;</button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-6 text-sm text-gray-700" id="kandunganKertasKerja"></div>
-            <div class="bg-gray-50 border-t border-gray-200 px-6 py-4 flex justify-between items-center">
-                <span class="text-xs text-gray-500 font-medium">Sila semak jawapan sebelum membuat keputusan status.</span>
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-gray-700" id="kandunganKertasKerja"></div>
+            <div class="bg-gray-50 border-t border-gray-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <span class="text-xs text-gray-500 font-medium">Sila semak semua maklumat sebelum membuat keputusan status.</span>
                 <div class="flex gap-2" id="modalActionButtons"></div>
             </div>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL PEREKODAN KHIDMAT NASIHAT (UNTUK RSK) -->
+    <div id="modalRekodNasihat" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-purple-200">
+            <div class="bg-purple-900 text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h3 class="text-base font-bold">📝 Perekodan Khidmat Nasihat</h3>
+                    <p class="text-xs text-purple-200" id="rekod-info-rsk">RSK: -</p>
+                </div>
+                <button onclick="tutupModalRekodNasihat()" class="text-white hover:text-gray-300 font-bold text-2xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="hantarRekodKhidmatNasihat(event)" class="p-6 space-y-4">
+                <div class="bg-purple-50 p-3 rounded-xl border border-purple-100 text-xs text-purple-950 space-y-1">
+                    <p><strong>ID RSK:</strong> <span id="papar-rekod-id"></span></p>
+                    <p><strong>Kawasan / Daerah:</strong> <span id="papar-rekod-kawasan"></span></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-800 mb-1">1. Tajuk Isu <span class="text-red-600">* (Wajib diisi)</span></label>
+                    <input type="text" id="input-rekod-isu" list="senarai-cadangan-isu" required placeholder="Contoh: Nafkah Anak / Hadhanah / Perselisihan Suami Isteri / Pertikaian Jiran" class="w-full p-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600 outline-none">
+                    <datalist id="senarai-cadangan-isu">
+                        <option value="Nafkah Anak & Isteri">
+                        <option value="Hadhanah (Hak Jagaan Anak)">
+                        <option value="Perselisihan Rumah Tangga">
+                        <option value="Tuntutan Harta Sepencarian">
+                        <option value="Pertikaian Jiran / Komuniti">
+                        <option value="Prosedur Permohonan Sulh di Mahkamah">
+                    </datalist>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-800 mb-1">2. Nasihat Yang Diberikan <span class="text-gray-400 font-normal">(Pilihan / Optional)</span></label>
+                    <textarea id="input-rekod-nasihat" rows="4" placeholder="Ringkasan panduan atau nasihat yang telah disampaikan kepada pengunjung..." class="w-full p-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-purple-600 outline-none"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="tutupModalRekodNasihat()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs px-4 py-2.5 rounded-xl cursor-pointer">Batal</button>
+                    <button type="submit" id="btn-simpan-rekod" class="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer shadow">Simpan Rekod</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -467,11 +599,11 @@
             <form onsubmit="prosesHantarLupaPass(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">ID Permohonan:</label>
-                    <input type="text" id="lupa-id" required placeholder="RSK-123456" class="w-full p-2.5 rounded-xl border border-gray-200 text-xs bg-white focus:ring-2 focus:ring-purple-600">
+                    <input type="text" id="lupa-id" required placeholder="RSK-123456" class="w-full p-2.5 rounded-xl border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-purple-600">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">No. Telefon ATAU Emel:</label>
-                    <input type="text" id="lupa-auth" required placeholder="0123456789 atau emel anda" class="w-full p-2.5 rounded-xl border border-gray-200 text-xs bg-white focus:ring-2 focus:ring-purple-600">
+                    <input type="text" id="lupa-auth" required placeholder="0123456789 atau emel anda" class="w-full p-2.5 rounded-xl border border-gray-300 text-xs bg-white focus:ring-2 focus:ring-purple-600">
                 </div>
                 <button type="submit" id="btn-lupa-pass" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer shadow mt-2">
                     Hantar & Jana Kata Laluan
@@ -493,7 +625,6 @@
                     <p class="text-[11px] text-purple-200 truncate" id="chat-subtajuk">Sesi sulit & sementara</p>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-                    <!-- Butang Sidang Video (Khas Untuk RSK) -->
                     <button id="btn-toggle-video" onclick="togolVideoRSK()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 sm:px-3 py-1.5 rounded-lg font-bold cursor-pointer transition shadow-sm">
                         📹 Mula Video
                     </button>
@@ -504,14 +635,14 @@
                 </div>
             </div>
 
-            <!-- Ruangan Sidang Video VDO.Ninja (Tersembunyi sehingga diaktifkan) -->
+            <!-- Ruangan Sidang Video VDO.Ninja -->
             <div id="kotak-video-chat" class="hidden bg-gray-950 border-b border-purple-300 flex flex-col">
                 <div class="bg-gray-900 text-gray-300 px-3 py-1.5 flex justify-between items-center text-[11px]">
                     <span class="flex items-center gap-1.5 font-semibold text-emerald-400">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Sidang Video Langsung Aktif
                     </span>
                     <button type="button" onclick="muatSemulaVideo()" class="text-purple-300 hover:text-white underline cursor-pointer">
-                        🔄 Refresh Camera
+                        🔄 Segar Semula Kamera
                     </button>
                 </div>
                 <div class="w-full h-56 sm:h-64 bg-black relative">
@@ -529,7 +660,7 @@
     
             <!-- Input Mesej -->
             <form id="form-hantar-mesej" onsubmit="hantarMesejChat(event)" class="p-3 bg-white border-t border-gray-200 flex gap-2">
-                <input type="text" id="input-mesej-chat" required placeholder="Taip mesej anda di sini..." class="flex-1 p-2.5 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                <input type="text" id="input-mesej-chat" required placeholder="Taip mesej anda di sini..." class="flex-1 p-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-purple-600 outline-none">
                 <button type="submit" class="bg-purple-700 hover:bg-purple-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer">
                     Hantar
                 </button>
@@ -543,7 +674,7 @@
         // KONFIGURASI FIREBASE REALTIME DATABASE
         // ==========================================
         const firebaseConfig = {
-            apiKey: "AIzaSyDHYleYpAX1j_Wt-mfdT3BY6DeiZk3sQ1c", // <-- Kekalkan apiKey projek admin-jakess anda
+            apiKey: "MASUKKAN_API_KEY_ASAL_ANDA_DI_SINI",
             authDomain: "admin-jakess.firebaseapp.com",
             databaseURL: "https://admin-jakess-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "admin-jakess",
@@ -561,6 +692,44 @@
         let rskAktifLogin = null;
         let statusVideoSemasa = false;
         let kodBilikVideoSemasa = null;
+        let jumlahSesiTerdahulu = null;
+
+        // ==========================================
+        // FUNGSI BUNYI NOTIFIKASI CHAT (WEB AUDIO API)
+        // ==========================================
+        function mainkanBunyiNotifikasi() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                
+                // Nada pertama (Ding)
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(880, ctx.currentTime); // A5
+                gain1.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.start(ctx.currentTime);
+                osc1.stop(ctx.currentTime + 0.25);
+
+                // Nada kedua (Dong)
+                const osc2 = ctx.createOscillator();
+                const gain2 = ctx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.15); // D6
+                gain2.gain.setValueAtTime(0.15, ctx.currentTime + 0.15);
+                gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+                osc2.connect(gain2);
+                gain2.connect(ctx.destination);
+                osc2.start(ctx.currentTime + 0.15);
+                osc2.stop(ctx.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio disekat pelayar sehingga pengguna klik halaman.");
+            }
+        }
 
         // ==========================================
         // URL GOOGLE APPS SCRIPT
@@ -693,7 +862,7 @@
 
             senaraiData.forEach((item, index) => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left px-4 py-3 rounded-xl font-medium transition text-gray-750 bg-white/40 hover:bg-purple-50 hover:text-purple-700 cursor-pointer mb-1";
+                btn.className = "w-full text-left px-4 py-3 rounded-xl font-medium transition text-gray-700 bg-white hover:bg-purple-50 hover:text-purple-700 cursor-pointer mb-1";
                 btn.innerText = item.tajuk || item.Tajuk || "Tiada Tajuk";
                 btn.onclick = () => paparkanKandungan(jenis, index, senaraiData);
                 container.appendChild(btn);
@@ -710,7 +879,7 @@
             
             const butangButang = document.getElementById(`sidebar-${jenis}`).querySelectorAll('button');
             butangButang.forEach((btn, idx) => {
-                btn.className = (idx === index) ? "w-full text-left px-4 py-3 rounded-xl font-bold bg-purple-700 text-white cursor-pointer shadow-md mb-1" : "w-full text-left px-4 py-3 rounded-xl font-medium transition text-gray-750 bg-white/40 hover:bg-purple-50 hover:text-purple-700 cursor-pointer mb-1";
+                btn.className = (idx === index) ? "w-full text-left px-4 py-3 rounded-xl font-bold bg-purple-700 text-white cursor-pointer shadow-md mb-1" : "w-full text-left px-4 py-3 rounded-xl font-medium transition text-gray-700 bg-white hover:bg-purple-50 hover:text-purple-700 cursor-pointer mb-1";
             });
 
             if (jenis === 'rakan') {
@@ -734,12 +903,10 @@
             if (tajukAkhir.toLowerCase().includes("kertas kerja") || tajukAkhir.toLowerCase().includes("manual")) {
                 sasaranKandungan.innerHTML = `
                     <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-gray-100 mb-6 gap-4">
-                        <h3 class="text-3xl font-extrabold text-purple-950 tracking-tight">${tajukAkhir}</h3>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-purple-950 tracking-tight">${tajukAkhir}</h3>
                         <div class="relative w-full md:w-72">
-                            <input type="text" id="input-carian-dokumen" oninput="tapisDokumen('${jenis}', ${index})" placeholder="Cari kertas kerja..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 text-sm bg-white shadow-sm" value="${kataKunciCarian}">
-                            <div class="absolute left-3 top-2.5 text-gray-400">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                            </div>
+                            <input type="text" id="input-carian-dokumen" oninput="tapisDokumen('${jenis}', ${index})" placeholder="Cari kertas kerja..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-300 text-sm bg-white shadow-sm" value="${kataKunciCarian}">
+                            <div class="absolute left-3 top-2.5 text-gray-400">🔍</div>
                         </div>
                     </div>
                     <div id="grid-dokumen" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4"></div>
@@ -753,8 +920,8 @@
             }
 
             sasaranKandungan.innerHTML = `
-                <h3 class="text-3xl font-extrabold text-purple-950 tracking-tight pb-4 border-b mb-6">${tajukAkhir}</h3>
-                <div class="space-y-4 text-gray-750 leading-relaxed font-normal text-[16px]">${paparanKandunganAkhir}</div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-purple-950 tracking-tight pb-4 border-b mb-6">${tajukAkhir}</h3>
+                <div class="space-y-4 text-gray-700 leading-relaxed font-normal text-base">${paparanKandunganAkhir}</div>
             `;
         }
 
@@ -785,18 +952,16 @@
 
                 adaDokumen = true;
                 const kad = document.createElement("div");
-                kad.className = "bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between group hover:border-purple-200";
+                kad.className = "bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between group hover:border-purple-200";
                 kad.innerHTML = `
                     <div class="flex items-start gap-4 mb-4">
-                        <div class="p-3 bg-purple-50 text-purple-700 rounded-xl group-hover:bg-purple-700 group-hover:text-white transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.532.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                        </div>
+                        <div class="p-3 bg-purple-50 text-purple-700 rounded-xl group-hover:bg-purple-700 group-hover:text-white transition">📄</div>
                         <div class="flex-1 min-w-0">
-                            <h5 class="text-base font-bold text-gray-900 group-hover:text-purple-950 line-clamp-2">${tajukDokumen}</h5>
+                            <h5 class="text-base font-bold text-gray-900 group-hover:text-purple-950">${tajukDokumen}</h5>
                             <p class="text-xs text-gray-400 mt-1">Format: AnyFlip Document</p>
                         </div>
                     </div>
-                    <button onclick="bukaModalDokumen('${tajukDokumen.replace(/'/g, "\\'")}', '${linkBersih}')" class="w-full mt-2 text-center text-sm font-semibold bg-gray-50 text-purple-700 hover:bg-purple-700 hover:text-white px-4 py-2.5 rounded-xl transition border hover:border-transparent cursor-pointer">Baca Penuh</button>
+                    <button onclick="bukaModalDokumen('${tajukDokumen.replace(/'/g, "\\'")}', '${linkBersih}')" class="w-full mt-2 text-center text-sm font-semibold bg-gray-50 text-purple-700 hover:bg-purple-700 hover:text-white px-4 py-2.5 rounded-xl transition border cursor-pointer">Baca Penuh</button>
                 `;
                 gridContainer.appendChild(kad);
             });
@@ -876,7 +1041,7 @@
         }
 
         // ==========================================
-        // KHIDMAT NASIHAT - CHAT & SIDANG VIDEO VDO.NINJA
+        // KHIDMAT NASIHAT - CHAT, BUNYI & VIDEO
         // ==========================================
         async function muatSenaraiRSKOnline() {
             const container = document.getElementById('senarai-rsk-online');
@@ -973,7 +1138,6 @@
             const kotakMesej = document.getElementById('kotak-mesej-chat');
             kotakMesej.innerHTML = '';
 
-            // 1. Pantau status sesi (AKTIF / TAMAT)
             dbChat.ref(`sesi_chat/${idSesi}/status`).off();
             dbChat.ref(`sesi_chat/${idSesi}/status`).on('value', snapshot => {
                 if (snapshot.val() === 'TAMAT') {
@@ -988,7 +1152,6 @@
                 }
             });
 
-            // 2. Pantau status Sidang Video VDO.Ninja (Untuk RSK & Orang Awam)
             dbChat.ref(`sesi_chat/${idSesi}/videoAktif`).off();
             dbChat.ref(`sesi_chat/${idSesi}/videoAktif`).on('value', snapshot => {
                 const kodBilik = snapshot.val();
@@ -1011,7 +1174,9 @@
                 }
             });
 
-            // 3. Pantau mesej chat masa nyata
+            let mulaDengar = false;
+            setTimeout(() => { mulaDengar = true; }, 800);
+
             dbChat.ref(`sesi_chat/${idSesi}/mesej`).off();
             dbChat.ref(`sesi_chat/${idSesi}/mesej`).on('child_added', snapshot => {
                 const data = snapshot.val();
@@ -1021,6 +1186,9 @@
                     div.innerText = data.teks;
                 } else {
                     const isSaya = (data.peranan === perananChatSemasa);
+                    if (!isSaya && mulaDengar) {
+                        mainkanBunyiNotifikasi();
+                    }
                     div.className = `flex flex-col ${isSaya ? 'items-end' : 'items-start'}`;
                     div.innerHTML = `<span class="text-[10px] text-gray-400 mb-0.5 px-1">${data.penghantar}</span>
                         <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs shadow-sm ${isSaya ? 'bg-purple-700 text-white rounded-br-none' : 'bg-white text-gray-800 border border-gray-200 rounded-bl-none'}">${data.teks}</div>`;
@@ -1113,11 +1281,12 @@
         }
 
         // ==========================================
-        // PANEL KAWALAN RSK (DENGAN BUTANG PADAM MANUAL)
+        // PANEL KAWALAN RSK + NOTIFIKASI BUNYI + REKOD NASIHAT
         // ==========================================
-        function binaPanelChatRSK(idRSK, namaRSK, statusOnlineSemasa) {
+        function binaPanelChatRSK(idRSK, namaRSK, kawasanRSK, statusOnlineSemasa) {
             const isOnline = statusOnlineSemasa.toUpperCase() === 'ONLINE';
-            rskAktifLogin = { id: idRSK, nama: namaRSK };
+            rskAktifLogin = { id: idRSK, nama: namaRSK, kawasan: kawasanRSK };
+            jumlahSesiTerdahulu = null;
 
             setTimeout(() => {
                 const senaraiSesiBox = document.getElementById('senarai-sesi-masuk-rsk');
@@ -1126,22 +1295,30 @@
                 dbChat.ref('sesi_chat').orderByChild('idRSK').equalTo(idRSK).on('value', snapshot => {
                     const semuaSesi = snapshot.val();
                     if (!semuaSesi) {
+                        jumlahSesiTerdahulu = 0;
                         senaraiSesiBox.innerHTML = `<p class="text-xs text-gray-400 italic">Tiada sesi chat aktif buat masa ini.</p>`;
                         return;
                     }
 
                     const kunciSesi = Object.keys(semuaSesi).reverse();
-                    let htmlSenarai = '';
+                    const sesiAktifKini = kunciSesi.filter(k => semuaSesi[k].status === 'AKTIF').length;
 
+                    // Mainkan bunyi jika ada sesi baharu masuk
+                    if (jumlahSesiTerdahulu !== null && sesiAktifKini > jumlahSesiTerdahulu) {
+                        mainkanBunyiNotifikasi();
+                    }
+                    jumlahSesiTerdahulu = sesiAktifKini;
+
+                    let htmlSenarai = '';
                     kunciSesi.forEach(k => {
                         const s = semuaSesi[k];
                         const aktif = s.status === 'AKTIF';
 
                         htmlSenarai += `
-                            <div class="flex justify-between items-center p-3 bg-white rounded-xl border ${aktif ? 'border-green-300' : 'border-gray-200'}">
+                            <div class="flex justify-between items-center p-3 bg-white rounded-xl border ${aktif ? 'border-green-400 bg-green-50/30' : 'border-gray-200'}">
                                 <div>
                                     <p class="text-xs font-bold text-gray-900">Pengunjung: ${s.namaAwam}</p>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${aktif ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${aktif ? 'bg-green-100 text-green-700 animate-pulse' : 'bg-gray-100 text-gray-500'}">
                                         ${aktif ? '● Sesi Aktif' : 'Sesi Tamat'}
                                     </span>
                                 </div>
@@ -1168,9 +1345,12 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-purple-200 pb-3">
                         <div>
                             <h4 class="font-bold text-purple-950 text-sm">🟢 Kawalan Khidmat Nasihat</h4>
-                            <p class="text-xs text-gray-600">Tukar status kepada ONLINE hanya apabila bersedia menerima chat & video.</p>
+                            <p class="text-xs text-gray-600">Tukar status kepada ONLINE apabila bersedia menerima chat & video.</p>
                         </div>
-                        <div class="flex gap-2">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="bukaModalRekodNasihat()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer shadow-sm">
+                                📝 Perekodan Khidmat Nasihat
+                            </button>
                             <button onclick="setStatusOnlineRSK('${idRSK}', 'ONLINE')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${isOnline ? 'bg-green-600 text-white shadow' : 'bg-white text-gray-600 border'}">Set ONLINE</button>
                             <button onclick="setStatusOnlineRSK('${idRSK}', 'OFFLINE')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${!isOnline ? 'bg-gray-700 text-white shadow' : 'bg-white text-gray-600 border'}">Set OFFLINE</button>
                         </div>
@@ -1181,6 +1361,54 @@
                     </div>
                 </div>
             `;
+        }
+
+        function bukaModalRekodNasihat() {
+            if (!rskAktifLogin) return;
+            document.getElementById('rekod-info-rsk').innerText = `RSK Bertugas: ${rskAktifLogin.nama}`;
+            document.getElementById('papar-rekod-id').innerText = rskAktifLogin.id;
+            document.getElementById('papar-rekod-kawasan').innerText = rskAktifLogin.kawasan || 'Tidak dinyatakan';
+            document.getElementById('modalRekodNasihat').classList.remove('hidden');
+        }
+
+        function tutupModalRekodNasihat() {
+            document.getElementById('modalRekodNasihat').classList.add('hidden');
+        }
+
+        async function hantarRekodKhidmatNasihat(e) {
+            e.preventDefault();
+            if (!rskAktifLogin) return;
+            const btn = document.getElementById('btn-simpan-rekod');
+            btn.disabled = true;
+            btn.innerText = 'Menyimpan...';
+
+            const payload = {
+                action: 'rekodKhidmatNasihat',
+                idRSK: rskAktifLogin.id,
+                namaRSK: rskAktifLogin.nama,
+                kawasanRSK: rskAktifLogin.kawasan || 'Tiada Maklumat',
+                tajukIsu: document.getElementById('input-rekod-isu').value.trim(),
+                nasihat: document.getElementById('input-rekod-nasihat').value.trim()
+            };
+
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const hasil = await res.json();
+                alert(hasil.message);
+                if (hasil.status === 'success') {
+                    e.target.reset();
+                    tutupModalRekodNasihat();
+                }
+            } catch (err) {
+                alert('Gagal menyimpan rekod khidmat nasihat.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Simpan Rekod';
+            }
         }
 
         function padamSesiChat(idSesi) {
@@ -1195,6 +1423,7 @@
         }
 
         async function setStatusOnlineRSK(idPermohonan, statusBaru) {
+            mainkanBunyiNotifikasi(); // Aktifkan kebenaran audio pelayar semasa klik
             try {
                 const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'tukarStatusOnline', idPermohonan: idPermohonan, statusOnline: statusBaru }) });
                 const hasil = await res.json();
@@ -1222,6 +1451,8 @@
 
             const statusVal = (pemohon.Status || pemohon.status || 'BARU').toUpperCase();
             const idUnik = pemohon.ID_Permohonan || pemohon.id || pemohon.ID;
+            const namaRSK = pemohon.Nama || pemohon.nama;
+            const kawasanRSK = pemohon.Kawasan || pemohon.kawasan || '';
             let badge = statusVal === "LULUS" ? "bg-green-100 text-green-800 border-green-200" : statusVal === "TOLAK" ? "bg-red-100 text-red-800 border-red-200" : statusVal === "KIV" ? "bg-blue-100 text-blue-800 border-blue-200" : "bg-yellow-100 text-yellow-800 border-yellow-200";
 
             box.innerHTML = `
@@ -1229,24 +1460,24 @@
                     <div class="flex justify-between items-start border-b pb-4">
                         <div>
                             <span class="text-xs font-semibold text-purple-700 uppercase tracking-wider">Akaun Pemohon RSK</span>
-                            <h3 class="text-xl font-bold text-gray-900">${pemohon.Nama || pemohon.nama}</h3>
-                            <p class="text-xs text-gray-500">ID: <span class="font-bold text-purple-800">${idUnik}</span></p>
+                            <h3 class="text-xl font-bold text-gray-900">${namaRSK}</h3>
+                            <p class="text-xs text-gray-500">ID: <span class="font-bold text-purple-800">${idUnik}</span> | Kawasan: ${kawasanRSK || '-'}</p>
                         </div>
                         <span class="px-3 py-1 text-xs font-extrabold rounded-full border ${badge}">${statusVal}</span>
                     </div>
                     ${pemohon.CatatanUrusetia ? `<div class="bg-purple-50 border border-purple-200 p-3 rounded-xl text-xs text-purple-950"><strong>Nota Urusetia:</strong> ${pemohon.CatatanUrusetia}</div>` : ''}
                     
-                    ${statusVal === 'LULUS' ? binaPanelChatRSK(idUnik, pemohon.Nama || pemohon.nama, pemohon.StatusOnline || 'OFFLINE') : ''}
+                    ${statusVal === 'LULUS' ? binaPanelChatRSK(idUnik, namaRSK, kawasanRSK, pemohon.StatusOnline || 'OFFLINE') : ''}
 
                     <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 mt-4">
                         <h4 class="font-bold text-purple-900 text-sm mb-3">✏️ Kemaskini Profil & Kata Laluan:</h4>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
-                            <div><label class="block text-xs font-semibold text-gray-600 mb-1">No. Telefon:</label><input type="text" id="edit-tel-${idUnik}" value="${pemohon.NoTel || pemohon.notel || ''}" class="w-full text-xs p-2.5 border rounded-xl outline-none bg-white"></div>
-                            <div><label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Emel:</label><input type="email" id="edit-emel-${idUnik}" value="${pemohon.Emel || pemohon.emel || ''}" class="w-full text-xs p-2.5 border rounded-xl outline-none bg-white"></div>
-                            <div class="md:col-span-2"><label class="block text-xs font-semibold text-gray-600 mb-1">Kawasan Kediaman Utama:</label><input type="text" id="edit-kawasan-${idUnik}" value="${pemohon.Kawasan || pemohon.kawasan || ''}" class="w-full text-xs p-2.5 border rounded-xl outline-none bg-white"></div>
+                            <div><label class="block text-xs font-semibold text-gray-600 mb-1">No. Telefon:</label><input type="text" id="edit-tel-${idUnik}" value="${pemohon.NoTel || pemohon.notel || ''}" class="w-full text-xs p-2.5 border border-gray-300 rounded-xl outline-none bg-white"></div>
+                            <div><label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Emel:</label><input type="email" id="edit-emel-${idUnik}" value="${pemohon.Emel || pemohon.emel || ''}" class="w-full text-xs p-2.5 border border-gray-300 rounded-xl outline-none bg-white"></div>
+                            <div class="md:col-span-2"><label class="block text-xs font-semibold text-gray-600 mb-1">Kawasan Kediaman Utama:</label><input type="text" id="edit-kawasan-${idUnik}" value="${kawasanRSK}" class="w-full text-xs p-2.5 border border-gray-300 rounded-xl outline-none bg-white"></div>
                             <div class="md:col-span-2 bg-white p-3.5 rounded-xl border border-purple-100">
                                 <label class="block text-xs font-bold text-purple-950 mb-1">Tukar Kata Laluan Baharu:</label>
-                                <input type="password" id="edit-pass-${idUnik}" placeholder="Kosongkan jika tidak tukar" class="w-full text-xs p-2.5 border rounded-xl outline-none">
+                                <input type="password" id="edit-pass-${idUnik}" placeholder="Kosongkan jika tidak tukar" class="w-full text-xs p-2.5 border border-gray-300 rounded-xl outline-none">
                             </div>
                         </div>
                         <div class="flex items-center gap-2 mb-4 bg-white p-3 rounded-xl border border-gray-200">
@@ -1295,45 +1526,335 @@
             if(!grid) return;
             const hasil = (mentahDataSemua.PermohonanRSK || mentahDataSemua.Pendaftaran || []).filter(item => (item.Status || '').toString().toUpperCase() === 'LULUS' && ((item.Nama || '').toLowerCase().includes(input) || (item.Kawasan || '').toLowerCase().includes(input) || (item.Emel || '').toLowerCase().includes(input)));
             if(hasil.length === 0) return grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-400 text-sm">Tiada Rakan Sulh ditemui.</div>`;
-            grid.innerHTML = hasil.map(a => `<div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm"><h4 class="font-bold text-gray-900">${a.Nama || a.nama}</h4><p class="text-xs text-gray-600 mt-2">📍 ${a.Kawasan || a.kawasan || '-'}<br>✉️ ${a.Emel || a.emel || '-'}<br>📞 ${(a.PaparTel || '').toString().toUpperCase() === 'YA' ? a.NoTel : 'Dirahsiakan'}</p></div>`).join('');
+            grid.innerHTML = hasil.map(a => `<div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm"><h4 class="font-bold text-gray-900">${a.Nama || a.nama}</h4><p class="text-xs text-gray-600 mt-2">📍 ${a.Kawasan || a.kawasan || '-'}<br>✉️ ${a.Emel || a.emel || '-'}<br>📞 ${(a.PaparTel || '').toString().toUpperCase() === 'YA' ? a.NoTel : 'Dirahsiakan'}</p></div>`).join('');
         }
 
+        // ==========================================
+        // PORTAL ADMIN: KAD STATISTIK, CARIAN, MODAL PENUH & ANALITIK
+        // ==========================================
         function prosesLoginAdmin(e) {
             e.preventDefault(); const u = document.getElementById('admin-user').value.trim(), p = document.getElementById('admin-pass').value.trim();
             const sah = (mentahDataSemua.Admin || []).find(a => (a.Username || '') == u && (a.Password || '') == p);
-            if(sah) { document.getElementById('admin-login-box').classList.add('hidden'); document.getElementById('admin-dashboard').classList.remove('hidden'); document.getElementById('nama-admin-aktif').innerText = sah.Nama || u; binaJadualAdmin(); }
-            else alert("ID Pengguna atau Kata Laluan Salah!");
+            if(sah) {
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('nama-admin-aktif').innerText = sah.Nama || u;
+                tukarSubAdmin('permohonan');
+                binaJadualAdmin();
+                binaAnalitikNasihat();
+            } else alert("ID Pengguna atau Kata Laluan Salah!");
         }
-        function logoutAdmin() { document.getElementById('admin-login-box').classList.remove('hidden'); document.getElementById('admin-dashboard').classList.add('hidden'); }
+        function logoutAdmin() {
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+        }
+
+        function tukarSubAdmin(jenis) {
+            const pMohon = document.getElementById('panel-admin-permohonan');
+            const pAnalitik = document.getElementById('panel-admin-analitik');
+            const bMohon = document.getElementById('btn-subadmin-permohonan');
+            const bAnalitik = document.getElementById('btn-subadmin-analitik');
+
+            if (jenis === 'permohonan') {
+                pMohon.classList.remove('hidden');
+                pAnalitik.classList.add('hidden');
+                bMohon.className = "text-xs bg-purple-700 text-white px-4 py-2 rounded-xl font-bold cursor-pointer shadow-sm";
+                bAnalitik.className = "text-xs bg-purple-50 text-purple-800 border border-purple-200 px-4 py-2 rounded-xl font-bold hover:bg-purple-100 cursor-pointer";
+                binaJadualAdmin();
+            } else {
+                pMohon.classList.add('hidden');
+                pAnalitik.classList.remove('hidden');
+                bAnalitik.className = "text-xs bg-purple-700 text-white px-4 py-2 rounded-xl font-bold cursor-pointer shadow-sm";
+                bMohon.className = "text-xs bg-purple-50 text-purple-800 border border-purple-200 px-4 py-2 rounded-xl font-bold hover:bg-purple-100 cursor-pointer";
+                binaAnalitikNasihat();
+            }
+        }
         
         function binaJadualAdmin() {
-            const tbody = document.getElementById('jadual-admin-body'); tbody.innerHTML = "";
+            const tbody = document.getElementById('jadual-admin-body');
+            const kadBox = document.getElementById('kad-statistik-permohonan');
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
             const dataRSK = mentahDataSemua.PermohonanRSK || mentahDataSemua.Pendaftaran || [];
-            if(dataRSK.length === 0) return tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center">Tiada permohonan.</td></tr>`;
-            dataRSK.forEach(item => {
-                const tr = document.createElement('tr'); tr.className = "hover:bg-purple-50/50";
-                const idUnik = item.ID_Permohonan || item.id || item.ID, statusVal = item.Status || 'BARU';
-                tr.innerHTML = `<td class="p-3"><button onclick="bukaKertasKerjaAdmin('${idUnik}')" class="font-bold text-xs text-purple-700 hover:underline block">${idUnik}</button><div class="text-[10px] text-gray-400">${bersihkanTarikh(item.Tarikh || item.tarikh)}</div></td><td class="p-3"><div class="font-bold">${item.Nama || item.nama}</div><div class="text-xs text-gray-500">${item.Umur || ''}</div></td><td class="p-3 text-xs">📞 ${item.NoTel || '-'}<br>✉️ ${item.Emel || '-'}</td><td class="p-3 text-xs">${item.Kawasan || '-'}</td><td class="p-3"><span class="px-2 py-1 text-xs font-bold rounded-md bg-gray-100">${statusVal}</span></td><td class="p-3 text-center space-x-1"><button onclick="kemaskiniStatus('${idUnik}', 'LULUS')" class="bg-green-600 text-white text-xs px-2 py-1 rounded">Lulus</button><button onclick="kemaskiniStatus('${idUnik}', 'KIV')" class="bg-blue-600 text-white text-xs px-2 py-1 rounded">KIV</button><button onclick="kemaskiniStatus('${idUnik}', 'TOLAK')" class="bg-red-600 text-white text-xs px-2 py-1 rounded">Tolak</button></td>`;
+            
+            // Kira Statistik Permohonan
+            const total = dataRSK.length;
+            const bilBaru = dataRSK.filter(x => (x.Status || x.status || 'BARU').toString().toUpperCase() === 'BARU').length;
+            const bilLulus = dataRSK.filter(x => (x.Status || x.status || '').toString().toUpperCase() === 'LULUS').length;
+            const bilKiv = dataRSK.filter(x => (x.Status || x.status || '').toString().toUpperCase() === 'KIV').length;
+            const bilTolak = dataRSK.filter(x => (x.Status || x.status || '').toString().toUpperCase() === 'TOLAK').length;
+
+            if (kadBox) {
+                kadBox.innerHTML = `
+                    <div class="bg-purple-50 border border-purple-200 p-4 rounded-2xl">
+                        <p class="text-xs font-bold text-purple-800 uppercase">Jumlah Peserta</p>
+                        <p class="text-2xl font-extrabold text-purple-950 mt-1">${total}</p>
+                    </div>
+                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl">
+                        <p class="text-xs font-bold text-yellow-800 uppercase">Status Baru</p>
+                        <p class="text-2xl font-extrabold text-yellow-900 mt-1">${bilBaru}</p>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 p-4 rounded-2xl">
+                        <p class="text-xs font-bold text-green-800 uppercase">Lulus</p>
+                        <p class="text-2xl font-extrabold text-green-900 mt-1">${bilLulus}</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-2xl">
+                        <p class="text-xs font-bold text-blue-800 uppercase">KIV</p>
+                        <p class="text-2xl font-extrabold text-blue-900 mt-1">${bilKiv}</p>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 p-4 rounded-2xl col-span-2 sm:col-span-1">
+                        <p class="text-xs font-bold text-red-800 uppercase">Tolak</p>
+                        <p class="text-2xl font-extrabold text-red-900 mt-1">${bilTolak}</p>
+                    </div>
+                `;
+            }
+
+            // Penapisan Carian & Status
+            const kataCarian = (document.getElementById('input-carian-admin')?.value || '').trim().toLowerCase();
+            const tapisStatus = (document.getElementById('filter-status-admin')?.value || 'SEMUA').toUpperCase();
+
+            const dataDitapis = dataRSK.filter(item => {
+                const idUnik = (item.ID_Permohonan || item.id || item.ID || '').toString().toLowerCase();
+                const nama = (item.Nama || item.nama || '').toString().toLowerCase();
+                const tel = (item.NoTel || item.notel || '').toString().toLowerCase();
+                const emel = (item.Emel || item.emel || '').toString().toLowerCase();
+                const kawasan = (item.Kawasan || item.kawasan || '').toString().toLowerCase();
+                const statusVal = (item.Status || item.status || 'BARU').toString().toUpperCase();
+
+                const padanStatus = (tapisStatus === 'SEMUA') || (statusVal === tapisStatus);
+                const padanCarian = !kataCarian || idUnik.includes(kataCarian) || nama.includes(kataCarian) || tel.includes(kataCarian) || emel.includes(kataCarian) || kawasan.includes(kataCarian) || statusVal.toLowerCase().includes(kataCarian);
+
+                return padanStatus && padanCarian;
+            });
+
+            if(dataDitapis.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-400">Tiada rekod permohonan yang sepadan dengan carian.</td></tr>`;
+                return;
+            }
+
+            dataDitapis.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-purple-50/50 transition";
+                const idUnik = item.ID_Permohonan || item.id || item.ID;
+                const statusVal = (item.Status || item.status || 'BARU').toUpperCase();
+                const badgeClass = statusVal === 'LULUS' ? 'bg-green-100 text-green-800' : statusVal === 'TOLAK' ? 'bg-red-100 text-red-800' : statusVal === 'KIV' ? 'bg-blue-100 text-blue-800' : 'bg-yellow-100 text-yellow-800';
+
+                tr.innerHTML = `
+                    <td class="p-3">
+                        <button onclick="bukaKertasKerjaAdmin('${idUnik}')" class="font-bold text-xs text-purple-700 hover:underline block cursor-pointer text-left">
+                            ${idUnik}
+                        </button>
+                        <div class="text-[10px] text-gray-400">${bersihkanTarikh(item.Tarikh || item.tarikh)}</div>
+                    </td>
+                    <td class="p-3">
+                        <div class="font-bold text-gray-900">${item.Nama || item.nama}</div>
+                        <div class="text-xs text-gray-500">${item.Umur || ''} | ${item.Pekerjaan || ''}</div>
+                    </td>
+                    <td class="p-3 text-xs">📞 ${item.NoTel || '-'}<br>✉️ ${item.Emel || '-'}</td>
+                    <td class="p-3 text-xs">${item.Kawasan || '-'}</td>
+                    <td class="p-3"><span class="px-2.5 py-1 text-xs font-bold rounded-full ${badgeClass}">${statusVal}</span></td>
+                    <td class="p-3 text-center space-x-1 whitespace-nowrap">
+                        <button onclick="bukaKertasKerjaAdmin('${idUnik}')" class="bg-purple-100 text-purple-800 text-xs px-2.5 py-1 rounded font-bold hover:bg-purple-200 cursor-pointer">Lihat</button>
+                        <button onclick="kemaskiniStatus('${idUnik}', 'LULUS')" class="bg-green-600 text-white text-xs px-2 py-1 rounded hover:bg-green-700 cursor-pointer">Lulus</button>
+                        <button onclick="kemaskiniStatus('${idUnik}', 'KIV')" class="bg-blue-600 text-white text-xs px-2 py-1 rounded hover:bg-blue-700 cursor-pointer">KIV</button>
+                        <button onclick="kemaskiniStatus('${idUnik}', 'TOLAK')" class="bg-red-600 text-white text-xs px-2 py-1 rounded hover:bg-red-700 cursor-pointer">Tolak</button>
+                    </td>
+                `;
                 tbody.appendChild(tr);
             });
         }
         
+        // PAPAR KESELURUHAN 17 MAKLUMAT PERMOHONAN RSK
         function bukaKertasKerjaAdmin(idPermohonan) {
-            const p = (mentahDataSemua.PermohonanRSK || mentahDataSemua.Pendaftaran || []).find(x => (x.ID_Permohonan || x.id || '').toString().trim() === idPermohonan);
-            if(!p) return alert('Data tidak dijumpai');
-            document.getElementById('modalNoID').innerText = idPermohonan;
-            document.getElementById('kandunganKertasKerja').innerHTML = `<div class="bg-purple-50 p-4 rounded-xl mb-4"><strong>${p.Nama || p.nama}</strong><br>Telefon: ${p.NoTel || '-'}<br>Emel: ${p.Emel || '-'}</div><p><strong>Penglibatan:</strong> ${p.Penglibatan || '-'}</p><p><strong>Sebab:</strong> ${p.SebabBerminat || '-'}</p>`;
-            document.getElementById('modalActionButtons').innerHTML = `<button onclick="kemaskiniStatus('${idPermohonan}', 'LULUS'); tutupModalPenilaian();" class="bg-green-600 text-white px-4 py-2 rounded">LULUS</button><button onclick="kemaskiniStatus('${idPermohonan}', 'TOLAK'); tutupModalPenilaian();" class="bg-red-600 text-white px-4 py-2 rounded">TOLAK</button>`;
+            const dataRSK = mentahDataSemua.PermohonanRSK || mentahDataSemua.Pendaftaran || [];
+            const p = dataRSK.find(x => (x.ID_Permohonan || x.id || x.ID || '').toString().trim() === idPermohonan.toString().trim());
+            if(!p) return alert('Data permohonan tidak dijumpai bagi ID: ' + idPermohonan);
+
+            const getVal = (keys) => {
+                for (let k of keys) {
+                    if (p[k] !== undefined && p[k] !== null && p[k].toString().trim() !== '') return p[k];
+                }
+                return '-';
+            };
+
+            document.getElementById('modalNoID').innerText = `ID Permohonan: ${idPermohonan} | Tarikh Daftar: ${bersihkanTarikh(getVal(['Tarikh', 'tarikh']))}`;
+            
+            document.getElementById('kandunganKertasKerja').innerHTML = `
+                <!-- BAHAGIAN A -->
+                <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 space-y-3">
+                    <h4 class="font-bold text-purple-950 text-xs uppercase tracking-wider border-b border-purple-200 pb-1.5">Bahagian A: Maklumat Peribadi & Profil</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div><span class="text-gray-500 block font-semibold">1. Nama Penuh:</span><span class="font-bold text-gray-900 text-sm">${getVal(['Nama', 'nama'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">2. Umur:</span><span class="font-semibold text-gray-900">${getVal(['Umur', 'umur'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">3. Pekerjaan / Bidang Tugas:</span><span class="font-semibold text-gray-900">${getVal(['Pekerjaan', 'pekerjaan'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">4. No. Telefon (WhatsApp):</span><span class="font-semibold text-gray-900">${getVal(['NoTel', 'notel', 'Telefon'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">5. Alamat Emel:</span><span class="font-semibold text-gray-900">${getVal(['Emel', 'emel', 'Email'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">6. Kawasan Kediaman Utama:</span><span class="font-semibold text-gray-900">${getVal(['Kawasan', 'kawasan', 'Alamat'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">7. Papar No. Telefon Awam:</span><span class="font-semibold text-gray-900">${getVal(['PaparTel', 'papartel'])}</span></div>
+                        <div><span class="text-gray-500 block font-semibold">8. Peranan dalam Komuniti:</span><span class="font-semibold text-gray-900">${getVal(['PerananKomuniti', 'Peranan', 'peranan'])}</span></div>
+                    </div>
+                </div>
+
+                <!-- BAHAGIAN B -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-2 text-xs">
+                    <h4 class="font-bold text-purple-950 uppercase tracking-wider border-b border-gray-100 pb-1.5">Bahagian B: Penglibatan & Kemahiran Awal</h4>
+                    <p><strong>9. Penglibatan aktiviti sukarelawan sebelum ini:</strong> ${getVal(['Penglibatan', 'penglibatan'])}</p>
+                    <p><strong>10. Pernah ikuti latihan Sulh/Mediasi:</strong> ${getVal(['LatihanSulh', 'Latihan', 'latihan'])} (Nama Kursus: <em>${getVal(['NamaKursus', 'namaKursus'])}</em>)</p>
+                    <p><strong>11. Keyakinan berhadapan konflik (Skala 1-10):</strong> <span class="px-2 py-0.5 bg-purple-100 text-purple-900 font-bold rounded">${getVal(['Keyakinan', 'keyakinan'])} / 10</span></p>
+                </div>
+
+                <!-- BAHAGIAN C -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-2 text-xs">
+                    <h4 class="font-bold text-purple-950 uppercase tracking-wider border-b border-gray-100 pb-1.5">Bahagian C: Minat & Kecenderungan</h4>
+                    <p><strong>12. Mengapa berminat menyertai RSK:</strong> ${getVal(['SebabBerminat', 'sebabBerminat'])}</p>
+                    <p><strong>13. Kualiti paling utama bagi seorang RSK:</strong> ${getVal(['KualitiUtama', 'Kualiti', 'kualiti'])}</p>
+                    <p><strong>14. Pendekatan perbalahan jiran:</strong> ${getVal(['SituasiParking', 'Situasi', 'situasi'])}</p>
+                </div>
+
+                <!-- BAHAGIAN D -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-2 text-xs">
+                    <h4 class="font-bold text-purple-950 uppercase tracking-wider border-b border-gray-100 pb-1.5">Bahagian D: Komitmen Masa & Kesediaan</h4>
+                    <p><strong>15. Kesediaan hadir latihan khas:</strong> ${getVal(['HadirLatihan', 'komitmenHadir'])}</p>
+                    <p><strong>16. Anggaran masa sukarela sebulan:</strong> ${getVal(['MasaSukarela', 'komitmenMasa'])}</p>
+                    <div class="mt-2 bg-purple-50 p-3 rounded-lg border border-purple-100">
+                        <strong class="block text-purple-950 mb-1">17. Ringkasan mengapa wajar dipilih:</strong>
+                        <p class="italic text-gray-800 leading-relaxed">"${getVal(['RingkasanWajar', 'Ringkasan', 'ringkasan'])}"</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalActionButtons').innerHTML = `
+                <button onclick="kemaskiniStatus('${idPermohonan}', 'LULUS'); tutupModalPenilaian();" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">LULUS</button>
+                <button onclick="kemaskiniStatus('${idPermohonan}', 'KIV'); tutupModalPenilaian();" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">KIV</button>
+                <button onclick="kemaskiniStatus('${idPermohonan}', 'TOLAK'); tutupModalPenilaian();" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">TOLAK</button>
+            `;
             document.getElementById('modalPenilaianAdmin').classList.remove('hidden');
             document.getElementById('modalPenilaianAdmin').classList.add('flex');
         }
-        function tutupModalPenilaian() { document.getElementById('modalPenilaianAdmin').classList.add('hidden'); document.getElementById('modalPenilaianAdmin').classList.remove('flex'); }
+
+        function tutupModalPenilaian() {
+            document.getElementById('modalPenilaianAdmin').classList.add('hidden');
+            document.getElementById('modalPenilaianAdmin').classList.remove('flex');
+        }
+
         async function kemaskiniStatus(idPermohonan, statusBaru) {
-            const nota = prompt(`Catatan Urusetia untuk [${idPermohonan}]:`); if (nota === null) return;
+            const nota = prompt(`Catatan Urusetia untuk [${idPermohonan}] (Opsional):`);
+            if (nota === null) return;
             try {
                 const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: "updateStatus", idPermohonan: idPermohonan, statusBaru: statusBaru, catatan: nota }) });
-                alert((await res.json()).message || "Status dikemaskini"); await muatTurunData(true); binaJadualAdmin();
+                alert((await res.json()).message || "Status dikemaskini");
+                await muatTurunData(true);
+                binaJadualAdmin();
             } catch (err) { alert("Gagal mengemaskini status."); }
+        }
+
+        // ==========================================
+        // ANALITIK & GRAF KHIDMAT NASIHAT (ADMIN)
+        // ==========================================
+        function binaAnalitikNasihat() {
+            const rekodList = mentahDataSemua.RekodKhidmatNasihat || [];
+            const kadRingkasan = document.getElementById('kad-ringkasan-nasihat');
+            const grafRSK = document.getElementById('graf-rsk-aktif');
+            const grafIsu = document.getElementById('graf-isu-kerap');
+            const grafKawasan = document.getElementById('graf-kawasan-tinggi');
+            const tbody = document.getElementById('jadual-rekod-nasihat-body');
+
+            if (!kadRingkasan) return;
+
+            // Kira kekerapan
+            const kiraRSK = {};
+            const kiraIsu = {};
+            const kiraKawasan = {};
+
+            rekodList.forEach(r => {
+                const labelRSK = `${r.Nama_RSK || 'Tidak Diketahui'} (${r.ID_RSK || '-'})`;
+                const labelIsu = (r.Tajuk_Isu || 'Lain-lain').trim();
+                const labelKawasan = (r.Kawasan_RSK || 'Tidak Dinyatakan').trim();
+
+                kiraRSK[labelRSK] = (kiraRSK[labelRSK] || 0) + 1;
+                kiraIsu[labelIsu] = (kiraIsu[labelIsu] || 0) + 1;
+                kiraKawasan[labelKawasan] = (kiraKawasan[labelKawasan] || 0) + 1;
+            });
+
+            const susunDesc = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]);
+            const topRSK = susunDesc(kiraRSK);
+            const topIsu = susunDesc(kiraIsu);
+            const topKawasan = susunDesc(kiraKawasan);
+
+            // Kad Ringkasan Atas
+            kadRingkasan.innerHTML = `
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-purple-100">
+                    <span class="text-xs font-bold text-purple-700 uppercase">Jumlah Sesi Direkod</span>
+                    <p class="text-3xl font-extrabold text-purple-950 mt-1">${rekodList.length}</p>
+                    <p class="text-[11px] text-gray-400 mt-1">Keseluruhan khidmat nasihat komuniti</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-100">
+                    <span class="text-xs font-bold text-emerald-700 uppercase">RSK Paling Aktif (Top 1)</span>
+                    <p class="text-base font-extrabold text-gray-900 mt-1 truncate">${topRSK[0] ? topRSK[0][0] : 'Tiada data'}</p>
+                    <p class="text-xs text-emerald-700 font-semibold mt-1">${topRSK[0] ? topRSK[0][1] + ' sesi direkodkan' : '-'}</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-amber-100">
+                    <span class="text-xs font-bold text-amber-700 uppercase">Isu & Kawasan Tertinggi</span>
+                    <p class="text-sm font-extrabold text-gray-900 mt-1 truncate">📌 ${topIsu[0] ? topIsu[0][0] : '-'}</p>
+                    <p class="text-xs text-gray-500 mt-0.5 truncate">📍 ${topKawasan[0] ? topKawasan[0][0] : '-'}</p>
+                </div>
+            `;
+
+            // Fungsi Pembina Bar Graf Visual
+            const binaBarGraf = (senarai, warnaBar) => {
+                if (senarai.length === 0) return `<p class="text-xs text-gray-400 italic py-4">Belum ada rekod khidmat nasihat.</p>`;
+                const maxVal = senarai[0][1];
+                return senarai.slice(0, 6).map(([label, bil], idx) => {
+                    const peratus = Math.round((bil / maxVal) * 100);
+                    return `
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-semibold text-gray-800 truncate pr-2">${idx + 1}. ${label}</span>
+                                <span class="font-bold text-purple-900 flex-shrink-0">${bil} sesi</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                <div class="${warnaBar} h-2.5 rounded-full transition-all duration-500" style="width: ${peratus}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            };
+
+            grafRSK.innerHTML = binaBarGraf(topRSK, 'bg-purple-700');
+            grafIsu.innerHTML = binaBarGraf(topIsu, 'bg-amber-500');
+            grafKawasan.innerHTML = binaBarGraf(topKawasan, 'bg-emerald-600');
+
+            // Jadual Log Rekod Khidmat Nasihat
+            const kataCarian = (document.getElementById('carian-rekod-nasihat')?.value || '').trim().toLowerCase();
+            const rekodDitapis = [...rekodList].reverse().filter(r => {
+                if (!kataCarian) return true;
+                return (r.Nama_RSK || '').toLowerCase().includes(kataCarian) ||
+                       (r.ID_RSK || '').toLowerCase().includes(kataCarian) ||
+                       (r.Kawasan_RSK || '').toLowerCase().includes(kataCarian) ||
+                       (r.Tajuk_Isu || '').toLowerCase().includes(kataCarian);
+            });
+
+            if (rekodDitapis.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">Tiada rekod khidmat nasihat ditemui.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rekodDitapis.map(r => `
+                <tr class="hover:bg-purple-50/40">
+                    <td class="p-3">
+                        <span class="font-bold text-purple-800 block">${r.ID_Rekod || '-'}</span>
+                        <span class="text-[10px] text-gray-400">${bersihkanTarikh(r.Tarikh)}</span>
+                    </td>
+                    <td class="p-3">
+                        <div class="font-bold text-gray-900">${r.Nama_RSK || '-'}</div>
+                        <div class="text-[10px] text-gray-500">${r.ID_RSK || '-'}</div>
+                    </td>
+                    <td class="p-3 text-gray-700">${r.Kawasan_RSK || '-'}</td>
+                    <td class="p-3"><span class="bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded font-semibold">${r.Tajuk_Isu || '-'}</span></td>
+                    <td class="p-3 text-gray-600 max-w-xs">${r.Nasihat_Diberikan || '-'}</td>
+                </tr>
+            `).join('');
         }
 
         function semakDirectLink() {
